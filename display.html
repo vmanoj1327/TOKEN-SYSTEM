@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>PUBLIC DISPLAY — MADRAS HIGH COURT E-SEVA KENDRA</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <div class="bg"></div>
+  <main class="display">
+    <div class="brand" style="gap:10px;">
+      <div class="icon">🕊️</div>
+      <div style="text-align:center">
+        <div class="title" style="font-weight:900; color:var(--red);">MADRAS HIGH COURT JUDICIAL DEPARTMENT</div>
+        <div class="subtitle">E-SEVA CANDRA TOKENS SYSTEM FOR ALL TAMILNADU DISTRICT</div>
+      </div>
+    </div>
+    <div class="now" id="now">T-—</div>
+    <div class="next" id="next"></div>
+    <div class="hint" id="dt"></div>
+    <div class="footer" style="margin-top:24px"><div class="footer-anim"><span>Developed by V.MANOJ AT TAKSHASHILA UNIVERSITY</span></div>
+      <div style="margin-top:8px;">
+        <a href="developer.html" style="color:var(--red); font-weight:700; text-decoration:none;">Developer</a>
+        |
+        <a href="about.html" style="color:var(--red); font-weight:700; text-decoration:none;">About</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+  <script src="app.js"></script>
+  <script src="assistant.js"></script>
+  <script>
+    function render(){
+      const arr = App.listTokens().filter(x=>x.createdAt && x.createdAt.slice(0,10)===App.today());
+      const serving = arr.filter(x=>x.status==='serving').sort((a,b)=>new Date(a.startedAt)-new Date(b.startedAt));
+      const pending = arr.filter(x=>x.status==='pending').sort((a,b)=>new Date(a.createdAt)-new Date(b.createdAt));
+      const now = serving[0] || null;
+      document.getElementById('now').textContent = now ? now.id : 'T-—';
+      const nextDiv = document.getElementById('next');
+      nextDiv.innerHTML='';
+      pending.slice(0,3).forEach(t=>{
+        const d=document.createElement('div'); d.className='item'; d.textContent=t.id; nextDiv.appendChild(d);
+      });
+      document.getElementById('dt').textContent = new Date().toLocaleString();
+    }
+    render();
+    setInterval(render, 10000);
+  </script>
+</body>
+</html>

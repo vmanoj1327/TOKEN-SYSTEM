@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>JUDICIAL NEWS — AUTO UPDATES</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <style>
+    .section{max-width:1100px;margin:24px auto;padding:0 20px}
+    .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+    .feed{display:grid;gap:12px;margin-top:12px}
+    .cardx{background:#fff;border:1px solid #eee;border-radius:12px;padding:12px}
+    .cardx h4{margin:0 0 6px 0}
+    .src{font-size:12px;color:#666}
+    .links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+    @media(max-width:780px){.links{grid-template-columns:1fr}}
+    .link{background:#fff;border:1px solid #eee;border-radius:12px;padding:10px}
+    .link a{color:var(--red);font-weight:800;text-decoration:none}
+  </style>
+</head>
+<body>
+  <div class="bg"></div>
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="icon">🕊️</div>
+        <div>
+          <div class="title">MADRAS HIGH COURT JUDICIAL DEPARTMENT</div>
+          <div class="subtitle">E-SEVA CANDRA TOKENS SYSTEM FOR ALL TAMILNADU DISTRICT</div>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="ghost" onclick="location.href='index.html'">Home</button>
+        <button class="ghost" onclick="location.href='courts.html'">Courts</button>
+        <button class="ghost" onclick="location.href='news.html'">News</button>
+        <button class="ghost" onclick="location.href='constitution.html'">Constitution</button>
+        <button class="ghost" onclick="location.href='quiz.html'">Quiz</button>
+        <button class="ghost" onclick="location.href='law.html'">Laws</button>
+        <button class="ghost" onclick="location.href='help.html'">Help</button>
+        <button class="ghost" onclick="location.href='developer.html'">Developer</button>
+        <button class="secondary" onclick="location.href='chat.html'">AI Chat</button>
+        <button class="secondary" onclick="location.href='visitor.html'">Visitor</button>
+        <button class="ghost" onclick="location.href='admin.html'">Admin</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container section">
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">Judicial News — Live Headlines</div>
+          <div class="card-sub">Auto-fetch from public RSS where available + Newspaper links</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="toolbar">
+          <select id="source">
+            <option value="hindu">The Hindu — Legal</option>
+            <option value="toi">Times of India — Law</option>
+            <option value="indiatoday">India Today — Legal</option>
+            <option value="livemint">LiveMint — Legal</option>
+          </select>
+          <button class="primary" id="load">Load Headlines</button>
+          <span class="hint">Note: Some sources may block direct RSS due to CORS; we use a public parser as fallback.</span>
+        </div>
+        <div id="feed" class="feed"></div>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:14px">
+      <div class="card-head">
+        <div class="card-title">Newspapers — Links & ePaper</div>
+        <div class="card-sub">Judicial focus; use official sites for downloads</div>
+      </div>
+      <div class="card-body">
+        <div class="links">
+          <div class="link"><div><strong>The Hindu</strong></div><a target="_blank" href="https://www.thehindu.com/">thehindu.com</a> | <a target="_blank" href="https://epaper.thehindu.com/">ePaper</a></div>
+          <div class="link"><div><strong>Times of India</strong></div><a target="_blank" href="https://timesofindia.indiatimes.com/">timesofindia.com</a> | <a target="_blank" href="https://epaper.timesgroup.com/TOI/TimesOfIndia/index.html">ePaper</a></div>
+          <div class="link"><div><strong>India Today</strong></div><a target="_blank" href="https://www.indiatoday.in/">indiatoday.in</a></div>
+          <div class="link"><div><strong>Daily Thanthi (Tamil)</strong></div><a target="_blank" href="https://www.dailythanthi.com/">dailythanthi.com</a> | <a target="_blank" href="https://epaper.dailythanthi.com/">ePaper</a></div>
+          <div class="link"><div><strong>Dinamani (Tamil)</strong></div><a target="_blank" href="https://www.dinamani.com/">dinamani.com</a> | <a target="_blank" href="https://epaper.dinamani.com/">ePaper</a></div>
+          <div class="link"><div><strong>Thinakaran (Tamil)</strong></div><a target="_blank" href="https://thinakaran.lk/">thinakaran.lk</a></div>
+          <div class="link"><div><strong>Dinamalar (Tamil)</strong></div><a target="_blank" href="https://www.dinamalar.com/">dinamalar.com</a> | <a target="_blank" href="https://epaper.dinamalar.com/">ePaper</a></div>
+          <div class="link"><div><strong>Maalai Murasu (Tamil)</strong></div><a target="_blank" href="https://www.maalaimurasu.in/">maalaimurasu.in</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:14px">
+      <div class="card-head">
+        <div>
+          <div class="card-title">Scholarships & Education Loans</div>
+          <div class="card-sub">Verified schemes, eligibility, amounts, timelines, and official application links</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="grid grid-2">
+          <div>
+            <h3 style="margin-top:0">Major Government Scholarships</h3>
+            <div class="feed">
+              <div class="cardx">
+                <h4>National Scholarship Portal (NSP)</h4>
+                <div class="src">UG/PG | All India | Central Schemes</div>
+                <div>Merit-cum-means, Post-Matric, Top Class Education, Minority, SC/ST, OBC, PwD.</div>
+                <div><a target="_blank" href="https://scholarships.gov.in/">scholarships.gov.in</a></div>
+              </div>
+              <div class="cardx">
+                <h4>Tamil Nadu State Scholarships</h4>
+                <div class="src">TN Govt | Adi Dravidar, BC/MBC/DNC, Minority, Differently Abled</div>
+                <div>Fee concessions, hostel, scholarship for law and professional courses.</div>
+                <div>
+                  <a target="_blank" href="https://tnadwscholarship.tn.gov.in/">Adi Dravidar & Tribal Welfare</a> |
+                  <a target="_blank" href="https://www.tn.gov.in/scheme/department_wise/5">Higher Education Dept</a>
+                </div>
+              </div>
+              <div class="cardx">
+                <h4>SC/ST Post-Matric Scholarship</h4>
+                <div class="src">For SC/ST students | Post-Matric | Tuition + Maintenance</div>
+                <div><a target="_blank" href="https://scholarships.gov.in/">Apply on NSP</a></div>
+              </div>
+              <div class="cardx">
+                <h4>Minority Scholarships</h4>
+                <div class="src">Merit-cum-Means, Post/Pre-Matric</div>
+                <div><a target="_blank" href="https://scholarships.gov.in/">Apply on NSP</a></div>
+              </div>
+              <div class="cardx">
+                <h4>Persons with Disabilities (PwD)</h4>
+                <div class="src">Top Class Education for Students with Disabilities</div>
+                <div><a target="_blank" href="https://scholarships.gov.in/">Apply on NSP</a></div>
+              </div>
+              <div class="cardx">
+                <h4>Law Student Specific</h4>
+                <div class="src">Bar Council/State schemes; check college notices</div>
+                <div>
+                  <a target="_blank" href="https://www.barcouncilofindia.org/">Bar Council of India</a> |
+                  <a target="_blank" href="https://legalaidservices.in/">Legal Aid Services</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h3 style="margin-top:0">Education Loans — Major Banks</h3>
+            <div class="feed">
+              <div class="cardx">
+                <h4>SBI Education Loan</h4>
+                <div class="src">Rate linked to EBLR | Moratorium during course + 12 months</div>
+                <div>Up to Rs. 10–20L (course dependent), collateral rules apply.</div>
+                <div><a target="_blank" href="https://sbi.co.in/web/personal-banking/loans/education-loans">sbi.co.in</a></div>
+              </div>
+              <div class="cardx">
+                <h4>Canara Bank — Vidya Turant/Vidya Sagar</h4>
+                <div class="src">Prompt sanction for select institutes</div>
+                <div><a target="_blank" href="https://canarabank.com/">canarabank.com</a></div>
+              </div>
+              <div class="cardx">
+                <h4>Indian Bank Education Loan</h4>
+                <div class="src">Models for domestic/abroad studies</div>
+                <div><a target="_blank" href="https://www.indianbank.in/products/personalloans/education-loan/">indianbank.in</a></div>
+              </div>
+              <div class="cardx">
+                <h4>Punjab National Bank (PNB Udaan/Saraswati)</h4>
+                <div class="src">Income tax benefits under 80E (as per law)</div>
+                <div><a target="_blank" href="https://www.pnbindia.in/education-loan.html">pnbindia.in</a></div>
+              </div>
+              <div class="cardx">
+                <h4>Union Bank of India</h4>
+                <div class="src">Secured/unsecured variants</div>
+                <div><a target="_blank" href="https://www.unionbankofindia.co.in/english/education-loan.aspx">unionbankofindia.co.in</a></div>
+              </div>
+              <div class="cardx">
+                <h4>Bank Helplines & Portal</h4>
+                <div>Vidya Lakshmi Portal — compare and apply across banks.</div>
+                <div><a target="_blank" href="https://www.vidyalakshmi.co.in/Students/">vidyalakshmi.co.in</a></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="hint" style="margin-top:10px">Note: Eligibility, interest rates, caps, collateral, and timelines change frequently. Always verify on official websites and with your institution’s scholarship cell.</div>
+      </div>
+    </section>
+
+    <div class="footer" style="margin-top:18px"><div class="footer-anim"><span>Developed by V.MANOJ AT TAKSHASHILA UNIVERSITY</span></div></div>
+  </main>
+
+  <script>
+    async function fetchRSS(url){
+      // Use rss2json public API as a client-side fallback. Subject to rate limits.
+      const api = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(url);
+      const r = await fetch(api); if(!r.ok) throw new Error('Failed'); return r.json();
+    }
+    function sourceToRSS(key){
+      switch(key){
+        case 'hindu': return 'https://www.thehindu.com/news/national/?service=rss';
+        case 'toi': return 'https://timesofindia.indiatimes.com/rssfeeds/78426038.cms';
+        case 'indiatoday': return 'https://www.indiatoday.in/rss/1206578';
+        case 'livemint': return 'https://www.livemint.com/rss/politics';
+        default: return 'https://www.thehindu.com/news/national/?service=rss';
+      }
+    }
+    const feedDiv = document.getElementById('feed');
+    document.getElementById('load').addEventListener('click', async ()=>{
+      feedDiv.innerHTML = '<div class="hint">Loading…</div>';
+      const src = document.getElementById('source').value;
+      try{
+        const data = await fetchRSS(sourceToRSS(src));
+        const items = (data.items||[]).slice(0,10);
+        feedDiv.innerHTML='';
+        items.forEach(it=>{
+          const d=document.createElement('div'); d.className='cardx';
+          d.innerHTML = `<h4><a href="${it.link}" target="_blank">${it.title}</a></h4><div class="src">${new Date(it.pubDate||Date.now()).toLocaleString()}</div>`;
+          feedDiv.appendChild(d);
+        });
+        if(!items.length){ feedDiv.innerHTML = '<div class="hint">No items. Try another source.</div>'; }
+      }catch(e){
+        feedDiv.innerHTML = '<div class="hint">Could not load headlines (CORS/Network). Use the newspaper links below.</div>';
+      }
+    });
+  </script>
+  <script src="assistant.js"></script>
+</body>
+</html>

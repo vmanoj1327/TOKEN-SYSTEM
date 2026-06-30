@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>LOGIN — MADRAS HIGH COURT E-SEVA KENDRA</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <div class="bg"></div>
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="icon">🕊️</div>
+        <div>
+          <div class="title" data-i18n="header_title">MADRAS HIGH COURT JUDICIAL DEPARTMENT</div>
+          <div class="subtitle" data-i18n="header_sub">E-SEVA CANDRA TOKENS SYSTEM FOR ALL TAMILNADU DISTRICT</div>
+        </div>
+      </div>
+      <div class="actions">
+        <div class="lang-switch">
+          <button data-lang="en" class="active">EN</button>
+          <button data-lang="ta">TA</button>
+          <button data-lang="hi">HI</button>
+        </div>
+        <button class="ghost" onclick="location.href='courts.html'">Courts in TN</button>
+        <button class="ghost" onclick="location.href='help.html'">Help Centre</button>
+        <button class="secondary" onclick="location.href='chat.html'">AI Chat</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title" id="loc">Login — e-Seva Kendra</div>
+          <div class="card-sub">Secure Session</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="grid grid-2">
+          <div>
+            <label data-i18n="username">Username</label>
+            <input id="u" data-i18n-ph="username" placeholder="Username"/>
+          </div>
+          <div>
+            <label data-i18n="password">Password</label>
+            <input id="p" type="password" data-i18n-ph="password" placeholder="Password"/>
+          </div>
+        </div>
+        <div class="actions" style="margin-top:14px;">
+          <button class="primary" id="loginBtn" data-i18n="login">Login</button>
+          <button class="ghost" onclick="location.href='index.html'">Back</button>
+        </div>
+        <div class="hint" style="margin-top:8px;">Hint: yuvaraj / yuvaraj123</div>
+      </div>
+    </section>
+    <div class="footer"><div class="footer-anim"><span>Developed by V.MANOJ AT TAKSHASHILA UNIVERSITY</span></div>
+      <div style="margin-top:8px;">
+        <a href="developer.html" style="color:var(--red); font-weight:700; text-decoration:none;">Developer</a>
+        |
+        <a href="about.html" style="color:var(--red); font-weight:700; text-decoration:none;">About</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+  <script src="app.js"></script>
+  <script src="i18n.js"></script>
+  <script src="assistant.js"></script>
+  <script>
+    const sel = App.getSelection();
+    const loc = document.getElementById('loc');
+    if(sel){ loc.textContent = `Login — e-Seva Kendra (${sel.district} District, ${sel.taluk} Taluk)`; }
+
+    document.getElementById('loginBtn').addEventListener('click',()=>{
+      const u=document.getElementById('u').value.trim();
+      const p=document.getElementById('p').value;
+      if(App.login(u,p)){
+        location.href='visitor.html';
+      }else{
+        alert('Invalid credentials');
+      }
+    });
+  </script>
+</body>
+</html>

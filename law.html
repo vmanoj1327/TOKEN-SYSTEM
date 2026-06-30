@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>LAW EDUCATION — COURSES, BOOKS & LINKS</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <style>
+    .section{max-width:1100px;margin:24px auto;padding:0 20px}
+    .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    @media (max-width:900px){.grid3{grid-template-columns:1fr}}
+    .box{background:var(--card);border:1px solid #e5e7eb;border-radius:14px}
+    .box .head{padding:14px 16px;border-bottom:1px solid #eee}
+    .box .body{padding:16px}
+    .list{margin:0;padding-left:18px}
+  </style>
+</head>
+<body>
+  <div class="bg"></div>
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="icon">🕊️</div>
+        <div>
+          <div class="title">MADRAS HIGH COURT JUDICIAL DEPARTMENT</div>
+          <div class="subtitle">E-SEVA CANDRA TOKENS SYSTEM FOR ALL TAMILNADU DISTRICT</div>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="ghost" onclick="location.href='index.html'">Home</button>
+        <button class="ghost" onclick="location.href='constitution.html'">Constitution</button>
+        <button class="ghost" onclick="location.href='chat.html'">AI Chat</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container section">
+    <section class="grid3">
+      <div class="box">
+        <div class="head"><div class="card-title">Courses</div></div>
+        <div class="body">
+          <ul class="list">
+            <li>Indian Constitution Basics (4 weeks)</li>
+            <li>CPC & CrPC Overview (6 weeks)</li>
+            <li>Evidence Act Essentials (3 weeks)</li>
+            <li>Legal Drafting & Pleadings (5 weeks)</li>
+            <li>Cyber Law & IT Act (2 weeks)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="box">
+        <div class="head"><div class="card-title">Books</div></div>
+        <div class="body">
+          <ul class="list">
+            <li>Introduction to the Constitution of India — D. D. Basu</li>
+            <li>Indian Polity — M. Laxmikanth</li>
+            <li>Criminal Procedure Code — R. V. Kelkar</li>
+            <li>Law of Evidence — Batuk Lal</li>
+            <li>Civil Procedure Code — C. K. Takwani</li>
+          </ul>
+        </div>
+      </div>
+      <div class="box">
+        <div class="head"><div class="card-title">Important Links</div></div>
+        <div class="body">
+          <ul class="list">
+            <li><a href="https://www.hcmadras.tn.gov.in/" target="_blank">Madras High Court — Official</a></li>
+            <li><a href="https://services.ecourts.gov.in/ecourtindia_v6/" target="_blank">eCourts — Case Status</a></li>
+            <li><a href="https://legislative.gov.in/" target="_blank">India Code (Bare Acts)</a></li>
+            <li><a href="https://www.tnesevai.tn.gov.in/" target="_blank">e-Sevai — Citizen Services</a></li>
+            <li><a href="https://www.tn.gov.in/" target="_blank">Government of Tamil Nadu</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer" style="margin-top:18px"><div class="footer-anim"><span>Developed by V.MANOJ AT TAKSHASHILA UNIVERSITY</span></div></div>
+  </main>
+
+  <script src="assistant.js"></script>
+</body>
+</html>

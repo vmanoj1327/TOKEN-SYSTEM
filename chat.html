@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>AI CHAT — E-SEVA ASSISTANT</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <style>
+    .chat{max-width:900px;margin:24px auto;padding:0 20px}
+    .chatbox{background:var(--card);border:1px solid #e5e7eb;border-radius:14px;padding:0}
+    .msgs{max-height:420px;overflow:auto;padding:16px;display:grid;gap:10px}
+    .m{display:flex;gap:10px}
+    .m.u{justify-content:flex-end}
+    .bubble{background:#fff;border:1px solid #eee;border-radius:12px;padding:10px 12px;max-width:75%}
+    .u .bubble{background:#8B0000;color:#fff;border-color:#8B0000}
+    .composer{display:flex;gap:10px;padding:12px;border-top:1px solid #eee}
+    .composer input{flex:1}
+    .hint a{color:var(--red);font-weight:700;text-decoration:none}
+  </style>
+</head>
+<body>
+  <div class="bg"></div>
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="icon">🕊️</div>
+        <div>
+          <div class="title">MADRAS HIGH COURT JUDICIAL DEPARTMENT</div>
+          <div class="subtitle">E-SEVA CANDRA TOKENS SYSTEM FOR ALL TAMILNADU DISTRICT</div>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="ghost" onclick="location.href='index.html'">Home</button>
+        <button class="ghost" onclick="location.href='courts.html'">Courts in TN</button>
+        <button class="ghost" onclick="location.href='help.html'">Help Centre</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container chat">
+    <section class="card chatbox">
+      <div class="card-head">
+        <div>
+          <div class="card-title">AI Chat Assistant</div>
+          <div class="card-sub">Ask about tokens, case links, required documents, or court locations</div>
+        </div>
+      </div>
+      <div class="msgs" id="msgs"></div>
+      <div class="composer">
+        <input id="q" placeholder="Type your question..."/>
+        <input id="img" type="file" accept="image/*" title="Attach image"/>
+        <button class="primary" id="send">Send</button>
+      </div>
+    </section>
+    <div class="hint">Privacy note: This assistant runs in your browser. For case status, it provides official links like <a href="https://services.ecourts.gov.in/ecourtindia_v6/" target="_blank">eCourts</a>.</div>
+
+    <div class="footer"><div class="footer-anim"><span>Developed by V.MANOJ AT TAKSHASHILA UNIVERSITY</span></div>
+      <div style="margin-top:8px;">
+        <a href="developer.html" style="color:var(--red); font-weight:700; text-decoration:none;">Developer</a>
+        |
+        <a href="about.html" style="color:var(--red); font-weight:700; text-decoration:none;">About</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+  <script src="constitution.js"></script>
+  <script src="assistant.js"></script>
+  <script>
+    const msgs = document.getElementById('msgs');
+    const q = document.getElementById('q');
+    const send = document.getElementById('send');
+    const imgInput = document.getElementById('img');
+
+    function add(role, text){
+      const row = document.createElement('div'); row.className = 'm ' + (role==='user'?'u':'b');
+      const b = document.createElement('div'); b.className='bubble'; b.innerHTML = text;
+      row.appendChild(b); msgs.appendChild(row); msgs.scrollTop = msgs.scrollHeight;
+    }
+
+    const faqs = [
+      {k:[/token|book|qr|queue/i], a:`To book a token, go to Visitor page, fill name, mobile, and purpose, then click Generate Token. You'll receive a token like T-001. You can view live serving tokens on the Public Display.`},
+      {k:[/case|status|cnr|hearing|date/i], a:`For case status and hearing dates, use the official eCourts portal: <a href="https://services.ecourts.gov.in/ecourtindia_v6/" target="_blank">eCourts Services</a>.`},
+      {k:[/document|required|service|legal heir|affidavit|certificate/i], a:`Required documents vary by service. Example — Legal Heir Certificate: Aadhar, Ration Card, Death Certificate; Fee ~ ₹60; Contact e-Sevai counter. For general certificates, visit <a href="https://www.tnesevai.tn.gov.in/" target="_blank">e-Sevai</a>.`},
+      {k:[/where|room|map|court|vanda|tiruva/i], a:`Key courts in Tiruvannamalai District include: Combined courts (Arni), PDM & JM (Polur), Sub court complex (Cheyyar), District & Sessions Court (Tiruvannamalai), PDM-cum-JM (Chengam), DM-cum-JM (Kalasapakkam), Combined courts (Vandavasi).`},
+      {k:[/time|hour|holiday/i], a:`General timings: 10:00 AM – 5:45 PM (Mon–Fri). Court holidays may apply. Watch local notices on this site or the official High Court page <a href="https://www.hcmadras.tn.gov.in/" target="_blank">hcmadras.tn.gov.in</a>.`},
+      {k:[/help|contact|support|phone/i], a:`Help Centre links: High Court <a href="https://www.hcmadras.tn.gov.in/" target="_blank">Official Site</a>, eCourts <a href="https://services.ecourts.gov.in/ecourtindia_v6/" target="_blank">Case Status</a>, Tamil Nadu Govt <a href="https://www.tn.gov.in/" target="_blank">tn.gov.in</a>, e-Sevai <a href="https://www.tnesevai.tn.gov.in/" target="_blank">tnesevai</a>.`},
+    ];
+
+    function answer(text){
+      // Constitution: Article number detection (e.g., Article 21, 21A)
+      const mArt = text.match(/article\s*([0-9]{1,3}[aA]?)/i);
+      if(mArt){
+        const key = mArt[1].toUpperCase();
+        const title = window.CONSTITUTION?.articles?.[key.replace('A','A')] || window.CONSTITUTION?.articles?.[key] || null;
+        if(title){ return `Article ${key}: ${title}. See more in <a href="constitution.html" target="_self">Constitution</a>.`; }
+      }
+      // Constitution: Part detection (e.g., Part IV, Part 17)
+      const mPart = text.match(/part\s*([ivx]+|[0-9]{1,2}[aA]?)/i);
+      if(mPart){
+        const query = mPart[1].toString().toUpperCase();
+        const parts = window.CONSTITUTION?.parts||[];
+        const hit = parts.find(p=> p.id.toUpperCase().replace(/\s+/g,'')===('PART'+query).replace(/\s+/g,'') || p.id.toUpperCase().includes(query));
+        if(hit){ return `${hit.id}: ${hit.title} — ${hit.range}. Open <a href="constitution.html" target="_self">Constitution</a> for details.`; }
+      }
+      // Static FAQs
+      for(const f of faqs){ if(f.k.some(rx => rx.test(text))) return f.a; }
+      // Navigation helpers
+      if(/news/i.test(text)) return `Open <a href="news.html" target="_self">Judicial News</a> for live headlines and newspaper links.`;
+      if(/constitution|article|part/i.test(text)) return `Open <a href="constitution.html" target="_self">Constitution</a> to search Parts and Articles.`;
+      if(/law|course|book/i.test(text)) return `See <a href="law.html" target="_self">Law Education</a> for courses, books and links.`;
+      if(/quiz|test/i.test(text)) return `Try the <a href="quiz.html" target="_self">Law Quiz</a> (10 random questions each time).`;
+      return `I can help with tokens, case status links, documents, Constitution Articles/Parts, judicial news, law education, and quiz. Try: "Article 21", "Part IV", "Open news" or "Law quiz".`;
+    }
+
+    function onSend(){
+      const t = q.value.trim(); if(!t) return; add('user', t); q.value='';
+      const a = answer(t);
+      setTimeout(()=> add('bot', a), 200);
+    }
+
+    imgInput.addEventListener('change',()=>{
+      const f = imgInput.files && imgInput.files[0]; if(!f) return;
+      const reader = new FileReader();
+      reader.onload = ()=>{
+        const url = reader.result;
+        add('user', `<div>Image attached:</div><div><img src="${url}" style="max-width:240px;border:1px solid #eee;border-radius:8px"/></div>`);
+      };
+      reader.readAsDataURL(f);
+      imgInput.value = '';
+    });
+
+    send.addEventListener('click', onSend);
+    q.addEventListener('keydown', e=>{ if(e.key==='Enter') onSend(); });
+
+    // Greeting
+    add('bot', 'Welcome to e-Seva Assistant. How can I help you today?');
+  </script>
+</body>
+</html>

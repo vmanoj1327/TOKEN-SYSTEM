@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>LAW QUIZ — 10 QUESTIONS</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <style>
+    .section{max-width:900px;margin:24px auto;padding:0 20px}
+    .q{background:#fff;border:1px solid #eee;border-radius:12px;padding:12px;margin:10px 0}
+    .choices{display:grid;gap:8px;margin-top:6px}
+    .score{font-weight:900;color:var(--red)}
+    .stars{color:var(--gold);font-size:24px}
+  </style>
+</head>
+<body>
+  <div class="bg"></div>
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="icon">🕊️</div>
+        <div>
+          <div class="title">MADRAS HIGH COURT JUDICIAL DEPARTMENT</div>
+          <div class="subtitle">E-SEVA CANDRA TOKENS SYSTEM FOR ALL TAMILNADU DISTRICT</div>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="ghost" onclick="location.href='index.html'">Home</button>
+        <button class="ghost" onclick="location.href='law.html'">Law Education</button>
+        <button class="ghost" onclick="location.href='chat.html'">AI Chat</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container section">
+    <section class="card">
+      <div class="card-head">
+        <div class="card-title">Quick Quiz — 10 Questions</div>
+        <div class="card-sub">Refresh to get another set (pool of 50)</div>
+      </div>
+      <div class="card-body">
+        <div id="quiz"></div>
+        <div class="actions" style="margin-top:12px">
+          <button class="primary" id="submit">Submit</button>
+          <button class="ghost" onclick="location.reload()">New Set</button>
+        </div>
+        <div id="result" style="margin-top:12px;display:none"></div>
+      </div>
+    </section>
+    <div class="footer" style="margin-top:18px"><div class="footer-anim"><span>Developed by V.MANOJ AT TAKSHASHILA UNIVERSITY</span></div></div>
+  </main>
+
+  <script>
+    const BANK = [
+      {q:'Article 14 deals with?', c:['Equality before law','Freedom of speech','Right to life','Education'], a:0},
+      {q:'Article 21 ensures?', c:['Property','Life and personal liberty','Religion','Press'], a:1},
+      {q:'Writs are under Article?', c:['32','50','124','368'], a:0},
+      {q:'Right to Education is Article?', c:['19','21A','23','25'], a:1},
+      {q:'Directive Principles are in?', c:['Part III','Part IV','Part V','Part II'], a:1},
+      {q:'Fundamental Duties are in?', c:['Part IVA','Part VI','Part XVII','Part XII'], a:0},
+      {q:'High Courts writ power under?', c:['124','226','245','300A'], a:1},
+      {q:'Emergency provisions are in?', c:['Part XVIII','Part XIII','Part IXA','Part XXII'], a:0},
+      {q:'Official Language is in?', c:['Part XVII','Part XI','Part XV','Part IX'], a:0},
+      {q:'Elections are covered in?', c:['Part XV','Part XIV','Part V','Part XII'], a:0},
+      {q:'Supreme Court established under?', c:['124','131','136','142'], a:0},
+      {q:'Finance Commission Article?', c:['280','281','279A','270'], a:0},
+      {q:'GST Council Article?', c:['279A','269A','268A','270'], a:0},
+      {q:'Trade & Commerce is in?', c:['Part XIII','Part VII','Part IXB','Part XIX'], a:0},
+      {q:'Property right now is?', c:['FR','DPSP','Legal right (300A)','Directive'], a:2},
+      {q:'Preamble mentions?', c:['Sovereign Socialist Secular Democratic Republic','Monarchy','Unitary','None'], a:0},
+      {q:'Article 19 protects?', c:['Speech and others','Property','Untouchability','Titles'], a:0},
+      {q:'Abolition of Titles?', c:['18','17','15','16'], a:0},
+      {q:'Untouchability abolished?', c:['17','18','19','21'], a:0},
+      {q:'Fundamental Rights are in?', c:['Part III','Part IV','Part V','Part IX'], a:0},
+      {q:'Uniform Civil Code?', c:['44','43','46','51'], a:0},
+      {q:'Panchayats?', c:['Part IX','Part VIII','Part X','Part XI'], a:0},
+      {q:'Municipalities?', c:['Part IXA','Part IXB','Part XIX','Part XII'], a:0},
+      {q:'Co-operative Societies?', c:['Part IXB','Part X','Part XI','Part VII'], a:0},
+      {q:'Article 368 deals with?', c:['Amendment','Elections','Language','Audit'], a:0},
+      {q:'Article 32 is called?', c:['Heart & soul','Basic structure','Federal feature','None'], a:0},
+      {q:'National Emergency Article?', c:['352','356','360','354'], a:0},
+      {q:'State Emergency Article?', c:['356','352','360','355'], a:0},
+      {q:'Financial Emergency Article?', c:['360','356','352','361'], a:0},
+      {q:'CAG Article?', c:['148','151','146','150'], a:0},
+      {q:'Language in SC/HC?', c:['348','349','343','351'], a:0},
+      {q:'President Impeachment?', c:['61','62','63','60'], a:0},
+      {q:'Vice President acts as?', c:['Chairman of Rajya Sabha','Speaker','CJI','AG'], a:0},
+      {q:'Article 20 relates to', c:['Conviction protections','Property','Language','Duties'], a:0},
+      {q:'Article 23 prohibits', c:['Human trafficking & forced labour','Censorship','Tax','Arms'], a:0},
+      {q:'Article 24 prohibits', c:['Child labour in factories','Untouchability','Titles','Sedition'], a:0},
+      {q:'Article 25 grants', c:['Freedom of religion','Arms','Property','Education'], a:0},
+      {q:'Article 26 is about', c:['Manage religious affairs','Tax on religion','Language','Election'], a:0},
+      {q:'Article 27 is about', c:['No tax for promotion of religion','No tax on electricity','No GST','None'], a:0},
+      {q:'Article 28 relates to', c:['Religious instruction in institutions','Elections','Judiciary','Language'], a:0},
+      {q:'Article 29 protects', c:['Minority interests','Women only','Judges','Govt'], a:0},
+      {q:'Article 30 grants', c:['Minority institutions','Voting','Property','Arms'], a:0},
+      {q:'Article 50 is about', c:['Separation of judiciary from executive','Language','Elections','Audit'], a:0},
+      {q:'Article 39A provides', c:['Free legal aid','PDS','Tax','Police'], a:0},
+      {q:'Article 51A lists', c:['Fundamental duties','Rights','Taxes','Languages'], a:0},
+      {q:'Article 343 relates to', c:['Official language of Union','High Courts','Tax','Police'], a:0},
+      {q:'Article 351 is about', c:['Directive for Hindi development','Police','Trade','Audit'], a:0},
+      {q:'Article 131 grants', c:['Original SC jurisdiction','HC transfer','Elections','Finance'], a:0},
+      {q:'Article 136 allows', c:['Special leave to appeal','Ordinance','Tax','Recruitment'], a:0},
+      {q:'Article 142 is about', c:['Complete justice power','Accounts','Property','Language'], a:0}
+    ];
+
+    const quizDiv = document.getElementById('quiz');
+    const chosen = BANK.sort(()=>Math.random()-0.5).slice(0,10);
+    chosen.forEach((it,idx)=>{
+      const d=document.createElement('div'); d.className='q';
+      d.innerHTML = `<div><strong>Q${idx+1}.</strong> ${it.q}</div>`;
+      const choices=document.createElement('div'); choices.className='choices';
+      it.c.forEach((t,i)=>{
+        const id = `q${idx}_${i}`;
+        choices.innerHTML += `<label><input type="radio" name="q${idx}" value="${i}"> ${t}</label>`;
+      });
+      d.appendChild(choices); quizDiv.appendChild(d);
+    });
+
+    document.getElementById('submit').addEventListener('click',()=>{
+      let score=0;
+      chosen.forEach((it,idx)=>{
+        const v = document.querySelector(`input[name=q${idx}]:checked`);
+        if(v && Number(v.value)===it.a) score++;
+      });
+      const stars = '★★★★★☆☆☆☆☆'.slice(0,score) + '☆☆☆☆☆'.slice(0,10-score);
+      const res = document.getElementById('result');
+      res.style.display='block';
+      res.innerHTML = `<div class="score">Score: ${score}/10</div><div class="stars">${'★'.repeat(Math.round(score/2))}${'☆'.repeat(5-Math.round(score/2))}</div>`;
+    });
+  </script>
+  <script src="assistant.js"></script>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>ADMIN — MADRAS HIGH COURT E-SEVA KENDRA</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <div class="bg"></div>
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="icon">🕊️</div>
+        <div>
+          <div class="title" data-i18n="header_title">MADRAS HIGH COURT JUDICIAL DEPARTMENT</div>
+          <div class="subtitle" data-i18n="header_sub">E-SEVA CANDRA TOKENS SYSTEM FOR ALL TAMILNADU DISTRICT</div>
+        </div>
+      </div>
+      <div class="actions">
+        <div class="lang-switch"></div>
+        <button class="ghost" onclick="location.href='index.html'">Home</button>
+        <button class="ghost" onclick="location.href='courts.html'">Courts</button>
+        <button class="ghost" onclick="location.href='news.html'">News</button>
+        <button class="ghost" onclick="location.href='constitution.html'">Constitution</button>
+        <button class="ghost" onclick="location.href='quiz.html'">Quiz</button>
+        <button class="ghost" onclick="location.href='law.html'">Laws</button>
+        <button class="ghost" onclick="location.href='help.html'">Help</button>
+        <button class="ghost" onclick="location.href='developer.html'">Developer</button>
+        <button class="secondary" onclick="location.href='chat.html'">AI Chat</button>
+        <button class="ghost" onclick="location.href='visitor.html'">Visitor</button>
+        <button class="secondary" onclick="location.href='display.html'">Public Display</button>
+        <button class="ghost" onclick="App.logout()">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">Admin / Staff Portal</div>
+          <div class="card-sub">Queue Management</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="kpis">
+          <div class="kpi"><div>Total Today</div><div id="k_total" style="font-weight:800; font-size:22px;">0</div></div>
+          <div class="kpi"><div>Pending</div><div id="k_pending" style="font-weight:800; font-size:22px;">0</div></div>
+          <div class="kpi"><div>Serving</div><div id="k_serving" style="font-weight:800; font-size:22px;">0</div></div>
+          <div class="kpi"><div>Avg Wait (min)</div><div id="k_avg" style="font-weight:800; font-size:22px;">0</div></div>
+        </div>
+        <div style="display:flex; gap:10px; align-items:center; margin-top:12px; flex-wrap:wrap;">
+          <input id="q" placeholder="Search by ID or Mobile" style="max-width:260px;"/>
+          <button class="ghost" id="refresh">Refresh</button>
+        </div>
+        <div style="margin-top:12px; overflow:auto;">
+          <table class="table" id="tbl">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Mobile</th>
+                <th>Purpose</th>
+                <th>Status</th>
+                <th>Created</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+    <div class="footer"><div class="footer-anim"><span>Developed by V.MANOJ AT TAKSHASHILA UNIVERSITY</span></div>
+      <div style="margin-top:8px;">
+        <a href="developer.html" style="color:var(--red); font-weight:700; text-decoration:none;">Developer</a>
+        |
+        <a href="about.html" style="color:var(--red); font-weight:700; text-decoration:none;">About</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+  <script src="app.js"></script>
+  <script src="i18n.js"></script>
+  <script src="assistant.js"></script>
+  <script>
+    App.requireAuth();
+    const tbody = document.querySelector('#tbl tbody');
+    const q = document.getElementById('q');
+
+    function fmt(d){ return new Date(d).toLocaleString(); }
+    function onlyToday(arr){ const t=App.today(); return arr.filter(x=>x.createdAt && x.createdAt.slice(0,10)===t); }
+    function avgWaitMin(arr){ const done=arr.filter(x=>x.startedAt && x.completedAt); if(!done.length) return 0; const ms=done.reduce((s,x)=>s+(new Date(x.completedAt)-new Date(x.startedAt)),0)/done.length; return Math.round(ms/60000); }
+
+    function draw(){
+      const tokens = App.listTokens().slice().sort((a,b)=>new Date(a.createdAt)-new Date(b.createdAt));
+      const todayTokens = onlyToday(tokens);
+      document.getElementById('k_total').textContent = todayTokens.length;
+      document.getElementById('k_pending').textContent = todayTokens.filter(x=>x.status==='pending').length;
+      document.getElementById('k_serving').textContent = todayTokens.filter(x=>x.status==='serving').length;
+      document.getElementById('k_avg').textContent = avgWaitMin(todayTokens);
+
+      const term = q.value.trim().toLowerCase();
+      const view = todayTokens.filter(x=> !term || x.id.toLowerCase().includes(term) || x.mobile.includes(term));
+
+      tbody.innerHTML='';
+      view.forEach(t=>{
+        const tr=document.createElement('tr');
+        tr.innerHTML = `
+          <td>${t.id}</td>
+          <td>${t.name}</td>
+          <td>${t.mobile}</td>
+          <td>${t.purpose}</td>
+          <td><span class="badge ${t.status==='cancelled'?'':'red'}">${t.status}</span></td>
+          <td>${fmt(t.createdAt)}</td>
+          <td>
+            <div class="actions">
+              <button class="secondary" data-act="start" data-id="${t.id}" ${t.status!=='pending'?'disabled':''}>Start</button>
+              <button class="primary" data-act="complete" data-id="${t.id}" ${t.status!=='serving'?'disabled':''}>Complete</button>
+              <button class="ghost" data-act="cancel" data-id="${t.id}" ${t.status==='completed' || t.status==='cancelled'?'disabled':''}>Cancel</button>
+            </div>
+          </td>`;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // Delegate actions to tbody to ensure handlers work after re-renders
+    tbody.addEventListener('click', (e)=>{
+      const btn = e.target.closest('button[data-act]');
+      if(!btn) return;
+      const act = btn.getAttribute('data-act');
+      const id = btn.getAttribute('data-id');
+      if(!id) return;
+      const tokens = App.listTokens();
+      const t = tokens.find(x=>x.id===id);
+      if(!t) return;
+      if(act==='start' && t.status==='pending'){
+        App.updateToken(id,{status:'serving', startedAt:App.nowStr()});
+        draw();
+        App.sendEmail(`Service Started: ${t.id}`, `Token ${t.id} started. Name: ${t.name} Mobile: ${t.mobile} Purpose: ${t.purpose}`);
+        alert(`Service started for ${t.id}. Please proceed to counter.`);
+      }
+      if(act==='complete' && t.status==='serving'){
+        App.updateToken(id,{status:'completed', completedAt:App.nowStr()});
+        draw();
+        App.sendEmail(`Service Completed: ${t.id}`, `Token ${t.id} completed. Name: ${t.name} Mobile: ${t.mobile} Purpose: ${t.purpose}`);
+        alert(`Service completed for ${t.id}.`);
+      }
+      if(act==='cancel' && (t.status!=='completed' && t.status!=='cancelled')){
+        App.updateToken(id,{status:'cancelled', cancelledAt:App.nowStr()});
+        draw();
+        App.sendEmail(`Token Cancelled: ${t.id}`, `Token ${t.id} cancelled. Name: ${t.name} Mobile: ${t.mobile} Purpose: ${t.purpose}`);
+        alert(`Token ${t.id} cancelled.`);
+      }
+    });
+
+    document.getElementById('refresh').addEventListener('click',draw);
+    q.addEventListener('input',draw);
+    draw();
+    setInterval(draw, 4000);
+  </script>
+</body>
+</html>

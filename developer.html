@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>DEVELOPER — E-SEVA KENDRA</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <style>
+    .profile{max-width:900px;margin:24px auto;padding:20px}
+    .hero{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+    .avatar{width:90px;height:90px;border-radius:50%;border:3px solid var(--gold);background:linear-gradient(135deg,#fff,var(--cream));display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--red)}
+    .glow{animation:pulse 2.6s ease-in-out infinite}
+    @keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.05)}100%{transform:scale(1)}}
+    .info strong{color:var(--red)}
+    .chip{display:inline-block;background:#fff;border:1px solid #eee;border-radius:999px;padding:6px 12px;margin:4px}
+  </style>
+</head>
+<body>
+  <div class="bg"></div>
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="icon">🕊️</div>
+        <div>
+          <div class="title">MADRAS HIGH COURT JUDICIAL DEPARTMENT</div>
+          <div class="subtitle">E-SEVA CANDRA TOKENS SYSTEM FOR ALL TAMILNADU DISTRICT</div>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="ghost" onclick="location.href='index.html'">Home</button>
+        <button class="ghost" onclick="location.href='courts.html'">Courts in TN</button>
+        <button class="ghost" onclick="location.href='help.html'">Help Centre</button>
+        <button class="secondary" onclick="location.href='chat.html'">AI Chat</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card profile">
+      <div class="card-head">
+        <div class="card-title">PROJECT TITLE</div>
+        <div class="card-sub">Entrance — Developer Section</div>
+      </div>
+      <div class="card-body">
+        <div style="display:grid;gap:10px">
+          <div style="font-weight:900; text-transform:uppercase; font-size:26px; letter-spacing:.8px; background:linear-gradient(90deg, var(--red), var(--gold)); -webkit-background-clip:text; background-clip:text; color:transparent">
+            E-SEVA CANDRA TOKENS SYSTEM FOR ALL TAMILNADU DISTRICT
+          </div>
+          <div class="hint">Full capital letters and stylish font as requested</div>
+        </div>
+        <div style="margin-top:14px">
+          <div class="card-sub" style="margin-bottom:6px; font-weight:800; color:var(--ink)">Developer</div>
+          <div style="line-height:1.6">
+            <div><strong>V. MANOJ</strong></div>
+            <div>B.Tech (CSE) Student</div>
+            <div>Takshashila University,</div>
+            <div>Ongur, Tindivanam, Villupuram District</div>
+            <div>Tamil Nadu</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="card profile">
+      <div class="card-head">
+        <div class="card-title">Developer</div>
+        <div class="card-sub">Credits & Contact</div>
+      </div>
+      <div class="card-body">
+        <div class="hero">
+          <div class="avatar glow" id="devAvatar">VM</div>
+          <div class="info">
+            <div style="font-size:20px;font-weight:900;color:var(--red)">V.MANOJ</div>
+            <div>B.TECH 2nd year CSE</div>
+            <div><strong>TAKSHASHILA UNIVERSITY</strong> — Ongur, Tindivanam, Tamil Nadu</div>
+            <div>Email: <a href="mailto:mumumumu1327@gmail.com" style="color:var(--red);font-weight:700">mumumumu1327@gmail.com</a></div>
+            <div>Phone: 959XXXXXX</div>
+            <div>LinkedIn: <a href="https://www.linkedin.com/in/v.manoj" target="_blank" style="color:var(--red);font-weight:700">v.manoj</a></div>
+          </div>
+        </div>
+        <div style="margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <label class="chip" style="cursor:pointer">Upload Photo <input id="devImg" type="file" accept="image/*" style="display:none"/></label>
+          <span class="hint">Choose your photo to personalize the developer avatar.</span>
+        </div>
+        <div style="margin-top:16px">
+          <span class="chip">UI/UX</span>
+          <span class="chip">HTML</span>
+          <span class="chip">CSS</span>
+          <span class="chip">JavaScript</span>
+          <span class="chip">Accessibility</span>
+          <span class="chip">Responsive Design</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer"><div class="footer-anim"><span>Developed by V.MANOJ AT TAKSHASHILA UNIVERSITY</span></div>
+      <div style="margin-top:8px;">
+        <a href="developer.html" style="color:var(--red); font-weight:700; text-decoration:none;">Developer</a>
+        |
+        <a href="about.html" style="color:var(--red); font-weight:700; text-decoration:none;">About</a>
+      </div>
+    </div>
+  </main>
+  <script src="assistant.js"></script>
+  <script>
+    const devImg = document.getElementById('devImg');
+    const devAvatar = document.getElementById('devAvatar');
+    function loadSaved(){
+      const url = localStorage.getItem('dev_avatar');
+      if(url){ devAvatar.style.backgroundImage = `url(${url})`; devAvatar.textContent=''; devAvatar.style.backgroundSize='cover'; }
+    }
+    devImg?.addEventListener('change',()=>{
+      const f = devImg.files && devImg.files[0]; if(!f) return;
+      const reader = new FileReader();
+      reader.onload = ()=>{ const url=reader.result; localStorage.setItem('dev_avatar', url); loadSaved(); };
+      reader.readAsDataURL(f);
+      devImg.value='';
+    });
+    loadSaved();
+  </script>
+</body>
+</html>

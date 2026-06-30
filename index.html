@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>MADRAS HIGH COURT JUDICIAL DEPARTMENT — E-SEVA KENDRA TOKEN MANAGEMENT SYSTEM</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <div class="bg"></div>
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="icon">🕊️</div>
+        <div>
+          <div class="title" data-i18n="header_title">MADRAS HIGH COURT JUDICIAL DEPARTMENT</div>
+          <div class="subtitle" data-i18n="header_sub">E-SEVA CANDRA TOKENS SYSTEM FOR ALL TAMILNADU DISTRICT</div>
+        </div>
+      </div>
+      <div class="actions">
+        <div class="time" id="clock"></div>
+        <div class="lang-switch">
+          <button data-lang="en" class="active">EN</button>
+          <button data-lang="ta">TA</button>
+          <button data-lang="hi">HI</button>
+        </div>
+        <button class="ghost" onclick="location.href='courts.html'">Courts in TN</button>
+        <button class="ghost" onclick="location.href='help.html'">Help Centre</button>
+        <button class="secondary" onclick="location.href='chat.html'">AI Chat</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title" data-i18n="home_title">Madras High Court e-Seva Kendra Project</div>
+          <div class="card-sub">Government of Tamil Nadu — Digital Court Services</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="grid grid-2">
+          <div class="select">
+            <label data-i18n="select_district">Select District</label>
+            <select id="district">
+              <option value="">--</option>
+            </select>
+          </div>
+          <div class="select">
+            <label data-i18n="select_taluk">Select Taluk</label>
+            <select id="taluk" disabled>
+              <option value="">--</option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-top:16px; display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <div class="badge"><strong>Selected:</strong> <span id="selDT">—</span></div>
+          <button class="primary" id="proceed" disabled data-i18n="proceed">Proceed to Login</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer"><div class="footer-anim"><span>Developed by V.MANOJ AT TAKSHASHILA UNIVERSITY</span></div>
+      <div style="margin-top:8px;">
+        <a href="developer.html" style="color:var(--red); font-weight:700; text-decoration:none;">Developer</a>
+        |
+        <a href="about.html" style="color:var(--red); font-weight:700; text-decoration:none;">About</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+  <script src="app.js"></script>
+  <script src="i18n.js"></script>
+  <script src="assistant.js"></script>
+  <script>
+    const clockEl = document.getElementById('clock');
+    setInterval(()=>{ const d=new Date(); clockEl.textContent=d.toLocaleString(); },1000);
+
+    const districtSel = document.getElementById('district');
+    const talukSel = document.getElementById('taluk');
+    const proceedBtn = document.getElementById('proceed');
+    const selDT = document.getElementById('selDT');
+
+    // load districts
+    DISTRICTS.forEach(d=>{
+      const o=document.createElement('option'); o.value=d.name; o.textContent=d.name; districtSel.appendChild(o);
+    });
+
+    districtSel.addEventListener('change',()=>{
+      talukSel.innerHTML='<option value="">--</option>';
+      talukSel.disabled = !districtSel.value;
+      if(districtSel.value){
+        const d = DISTRICTS.find(x=>x.name===districtSel.value);
+        d.taluks.forEach(t=>{ const o=document.createElement('option'); o.value=t; o.textContent=t; talukSel.appendChild(o); });
+      }
+      updateSel();
+    });
+    talukSel.addEventListener('change',updateSel);
+
+    function updateSel(){
+      const d = districtSel.value; const t = talukSel.value;
+      selDT.textContent = d && t ? `${d} / ${t}` : '—';
+      proceedBtn.disabled = !(d && t);
+    }
+
+    proceedBtn.addEventListener('click',()=>{
+      App.setSelection(districtSel.value, talukSel.value);
+      location.href='login.html';
+    });
+
+    // restore selection if any
+    const saved = App.getSelection();
+    if(saved){
+      districtSel.value = saved.district;
+      districtSel.dispatchEvent(new Event('change'));
+      talukSel.value = saved.taluk;
+      updateSel();
+    }
+  </script>
+</body>
+</html>

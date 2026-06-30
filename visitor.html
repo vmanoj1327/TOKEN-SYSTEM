@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>VISITOR — MADRAS HIGH COURT E-SEVA KENDRA</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <div class="bg"></div>
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="icon">🕊️</div>
+        <div>
+          <div class="title" data-i18n="header_title">MADRAS HIGH COURT JUDICIAL DEPARTMENT</div>
+          <div class="subtitle" data-i18n="header_sub">E-SEVA CANDRA TOKENS SYSTEM FOR ALL TAMILNADU DISTRICT</div>
+        </div>
+      </div>
+      <div class="actions">
+        <div class="lang-switch"></div>
+        <button class="ghost" onclick="location.href='index.html'">Home</button>
+        <button class="ghost" onclick="location.href='courts.html'">Courts</button>
+        <button class="ghost" onclick="location.href='news.html'">News</button>
+        <button class="ghost" onclick="location.href='constitution.html'">Constitution</button>
+        <button class="ghost" onclick="location.href='quiz.html'">Quiz</button>
+        <button class="ghost" onclick="location.href='law.html'">Laws</button>
+        <button class="ghost" onclick="location.href='help.html'">Help</button>
+        <button class="ghost" onclick="location.href='developer.html'">Developer</button>
+        <button class="secondary" onclick="location.href='chat.html'">AI Chat</button>
+        <button class="secondary" onclick="location.href='admin.html'">Admin</button>
+        <button class="ghost" onclick="App.logout()">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title" data-i18n="visitor_form">Visitor Token Page</div>
+          <div class="card-sub" id="loc">—</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="grid grid-2">
+          <div>
+            <label data-i18n="advocate_name">Advocate Name</label>
+            <input id="name" placeholder="Advocate Name" />
+          </div>
+          <div>
+            <label data-i18n="mobile">Mobile Number</label>
+            <input id="mobile" placeholder="e.g. 9876543210" />
+          </div>
+          <div>
+            <label data-i18n="purpose">Purpose</label>
+            <select id="purpose">
+              <option>Document Filing</option>
+              <option>Certificate</option>
+              <option>Payment</option>
+              <option>Others</option>
+            </select>
+          </div>
+          <div>
+            <label data-i18n="language">Language</label>
+            <select id="lang">
+              <option value="en">English</option>
+              <option value="ta">Tamil</option>
+              <option value="hi">Hindi</option>
+            </select>
+          </div>
+        </div>
+        <div class="actions" style="margin-top:16px;">
+          <button class="primary" id="gen" data-i18n="submit">Generate Token</button>
+          <button class="ghost" onclick="location.href='display.html'">Open Public Display</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="confirm" style="display:none; margin-top:16px;">
+      <div class="card-head">
+        <div class="card-title">Confirmation</div>
+        <div class="card-sub">Your token has been created</div>
+      </div>
+      <div class="card-body">
+        <div class="grid grid-2">
+          <div>
+            <div class="token-number" id="tok"></div>
+            <div class="hint" id="qpos"></div>
+            <div style="margin-top:8px;">
+              <div><strong>Purpose:</strong> <span id="tokPurpose"></span></div>
+              <div><strong>Name:</strong> <span id="tokName"></span></div>
+              <div><strong>Mobile:</strong> <span id="tokMobile"></span></div>
+            </div>
+          </div>
+          <div>
+            <div class="hint">Show this token at the counter. You will also receive on-screen alerts.</div>
+            <div class="actions" style="margin-top:10px;">
+              <button class="secondary" id="printBtn">Print Receipt</button>
+              <button class="ghost" id="newBtn">New Token</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer"><div class="footer-anim"><span>Developed by V.MANOJ AT TAKSHASHILA UNIVERSITY</span></div>
+      <div style="margin-top:8px;">
+        <a href="developer.html" style="color:var(--red); font-weight:700; text-decoration:none;">Developer</a>
+        |
+        <a href="about.html" style="color:var(--red); font-weight:700; text-decoration:none;">About</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+  <script src="app.js"></script>
+  <script src="i18n.js"></script>
+  <script src="assistant.js"></script>
+  <script>
+    App.requireAuth();
+    const sel = App.getSelection();
+    const loc = document.getElementById('loc');
+    if(sel){ loc.textContent = `${sel.district} District, ${sel.taluk} Taluk`; }
+
+    document.getElementById('gen').addEventListener('click',()=>{
+      const name = document.getElementById('name').value.trim();
+      const mobile = document.getElementById('mobile').value.trim();
+      const purpose = document.getElementById('purpose').value;
+      const lang = document.getElementById('lang').value;
+      if(!name){ alert('Enter Advocate Name'); return; }
+      if(!App.isMobileValid(mobile)){ alert('Enter valid mobile'); return; }
+      const seq = App.incSeq();
+      const id = App.tokenId(seq);
+      const tok = { id, name, mobile, purpose, lang, status:'pending', createdAt: App.nowStr(), district: sel?sel.district:null, taluk: sel?sel.taluk:null };
+      App.addToken(tok);
+      // Show confirmation
+      document.getElementById('tok').textContent = id;
+      document.getElementById('tokPurpose').textContent = purpose;
+      document.getElementById('tokName').textContent = name;
+      document.getElementById('tokMobile').textContent = mobile;
+      // Queue position among today's pending tokens
+      const todaysPending = App.listTokens().filter(x=>x.status==='pending' && x.createdAt && x.createdAt.slice(0,10)===App.today())
+        .sort((a,b)=>new Date(a.createdAt)-new Date(b.createdAt));
+      const q = todaysPending.findIndex(t=>t.id===id)+1;
+      document.getElementById('qpos').textContent = `Estimated Queue Position: ${q}`;
+      document.getElementById('confirm').style.display='block';
+      // Email admin (if configured)
+      const subject = `Token Created: ${id}`;
+      const message = `New token created\nID: ${id}\nName: ${name}\nMobile: ${mobile}\nPurpose: ${purpose}\nDistrict: ${sel?sel.district:''}\nTaluk: ${sel?sel.taluk:''}\nTime: ${new Date().toLocaleString()}`;
+      App.sendEmail(subject, message);
+      alert(`Token ${id} created. Email sent to admin if configured.`);
+    });
+
+    document.getElementById('printBtn').addEventListener('click',()=>{
+      App.printable(document.getElementById('confirm'));
+    });
+    document.getElementById('newBtn').addEventListener('click',()=>{
+      document.getElementById('confirm').style.display='none';
+      document.getElementById('name').value='';
+      document.getElementById('mobile').value='';
+    });
+  </script>
+</body>
+</html>
